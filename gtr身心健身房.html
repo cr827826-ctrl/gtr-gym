@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚗 GTR 身心健身房｜暑期自主學習護照</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            font-size: 16px; /* 強制基礎字型大小為 16px (12pt)，保護孩子視力 */
+        }
+        /* 賽車仪表板漸變發光效果 */
+        .neon-border {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .neon-text-blue {
+            text-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+        }
+        .neon-text-orange {
+            text-shadow: 0 0 8px rgba(249, 115, 22, 0.8);
+        }
+        /* 呼吸動畫 */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); background-color: rgba(59, 130, 246, 0.2); }
+            33% { transform: scale(1.6); background-color: rgba(16, 185, 129, 0.3); } /* 吸氣 */
+            66% { transform: scale(1.6); background-color: rgba(245, 158, 11, 0.3); } /* 憋氣 */
+        }
+        .breathing-circle {
+            animation: none;
+            transition: all 0.5s ease-in-out;
+        }
+        .breathing-active {
+            animation: breathe 19s infinite linear;
+        }
+        /* 列印樣式優化 */
+        @media print {
+            .no-print { display: none !important; }
+            .print-card {
+                page-break-inside: avoid;
+                border: 1px solid #ccc !important;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-12 transition-colors duration-300">
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-r from-blue-600 to-orange-500 p-2.5 rounded-xl text-white font-black tracking-wider text-2xl shadow-lg shadow-blue-500/20">
+                    GTR
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">身心健身房</h1>
+                    <p class="text-sm text-slate-400">升五年級暑期自主學習護照 (視力友善大字版 👓)</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 flex-wrap">
+                <!-- 角色/姓名設定 -->
+                <div class="flex items-center bg-slate-800/80 px-4 py-2 rounded-full border border-slate-700">
+                    <span class="text-sm text-slate-300 mr-2"><i class="fa-solid fa-user-astronaut"></i> 駕駛員姓名:</span>
+                    <input type="text" id="studentName" placeholder="點此輸入名字" class="bg-transparent border-none text-base font-bold focus:outline-none focus:ring-0 w-32 text-blue-400 placeholder-slate-500" onchange="saveAllData()">
+                </div>
+                
+                <!-- 主題切換 (暗色為預設賽車風，亮色便於列印) -->
+                <button onclick="toggleTheme()" class="p-3 rounded-full bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="切換深淺色彩模式">
+                    <i id="themeIcon" class="fa-solid fa-sun text-lg"></i>
+                </button>
+
+                <!-- 列印/導出 -->
+                <button onclick="window.print()" class="flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full font-bold text-base transition shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-print"></i> 列印 / 保存 PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 mt-6">
+        <section class="relative bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 md:p-8 overflow-hidden mb-8 shadow-2xl">
+            <!-- 背景裝飾 -->
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-4">
+                        <i class="fa-solid fa-fire-flame-curved"></i> 2026 暑假限定自主學習
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+                        歡迎來到 <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-orange-400">GTR 身心健身房</span>！
+                    </h2>
+                    <p class="mt-4 text-slate-300 text-base md:text-lg leading-relaxed">
+                        親愛的 GTR 運動員，恭喜即將邁向五年級！高年級的生活將更豐富。這個暑假，除了大腦鍛鍊，我們也要保養「身心肌肉」。每週來打卡一次（共 8 次），踩下油門，啟動你的能量儀表板！
+                    </p>
+                    
+                    <!-- GTR 意義說明卡 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex items-start gap-3">
+                            <span class="text-blue-500 font-black text-2xl">G</span>
+                            <div>
+                                <h4 class="text-base font-bold text-slate-200">Growth 成長力</h4>
+                                <p class="text-sm text-slate-400 mt-1">好奇嘗試、學習新事物</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex items-start gap-3">
+                            <span class="text-indigo-400 font-black text-2xl">T</span>
+                            <div>
+                                <h4 class="text-base font-bold text-slate-200">Thinking 思考力</h4>
+                                <p class="text-sm text-slate-400 mt-1">深度觀察與自我覺察</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex items-start gap-3">
+                            <span class="text-orange-500 font-black text-2xl">R</span>
+                            <div>
+                                <h4 class="text-base font-bold text-slate-200">Resilience 韌性力</h4>
+                                <p class="text-sm text-slate-400 mt-1">面對挫折時能彈回</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 賽車狀態卡 (總進度) -->
+                <div class="w-full lg:w-80 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between h-full relative overflow-hidden shrink-0">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm text-slate-400 font-bold tracking-wider">GTR 車況狀態</span>
+                        <span id="completionBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">未啟動</span>
+                    </div>
+                    
+                    <!-- 進度儀表盤 SVG -->
+                    <div class="flex justify-center items-center relative py-2">
+                        <svg class="w-40 h-40 transform -rotate-90">
+                            <circle cx="80" cy="80" r="66" stroke="#1e293b" stroke-width="10" fill="transparent" />
+                            <circle id="progressCircle" cx="80" cy="80" r="66" stroke="url(#gtrGradient)" stroke-width="12" fill="transparent" 
+                                    stroke-dasharray="414.6" stroke-dashoffset="414.6" stroke-linecap="round" class="transition-all duration-1000" />
+                            <defs>
+                                <linearGradient id="gtrGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#f97316" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="absolute flex flex-col items-center justify-center">
+                            <span id="progressText" class="text-4xl font-black text-white">0%</span>
+                            <span class="text-xs text-slate-400 mt-1">暑假總馬力值</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="text-sm text-slate-300" id="motivationalQuote">點擊下方關卡，開始你的第一週微重訓吧！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-8 no-print">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2 text-slate-200">
+                <i class="fa-solid fa-route text-orange-500"></i> 8週身心鍛鍊賽道 (點擊切換週數)
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+                <!-- 週數按鈕範本 -->
+                <template id="week-tab-template">
+                    <button class="week-tab-btn relative p-4 rounded-2xl border text-center flex flex-col items-center justify-between gap-2 transition-all duration-300 hover:scale-105 group overflow-hidden">
+                        <!-- 完成勾選標籤 -->
+                        <div class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center scale-0 transition-transform duration-300" id="check-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <span class="text-xs text-slate-400 group-hover:text-slate-200 transition font-extrabold" id="tab-week-label">WEEK 1</span>
+                        <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-lg my-1 transition duration-300" id="tab-icon-bg">
+                            <i class="fa-solid fa-star text-slate-400" id="tab-icon"></i>
+                        </div>
+                        <span class="text-sm font-bold whitespace-nowrap text-slate-300 group-hover:text-white" id="tab-title-label">暖身起點</span>
+                    </button>
+                </template>
+                <div id="weeksContainer" class="col-span-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- 左側：當週打卡核心 (儀表板與亮點) -->
+            <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl relative print-card">
+                <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                    <div>
+                        <span class="text-sm font-bold text-orange-500 tracking-wider uppercase" id="currentWeekSubtitle">WEEK 1</span>
+                        <h3 class="text-3xl font-black text-white mt-1" id="currentWeekTitle">新起點的暖身</h3>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-800/80 px-4 py-2 rounded-full border border-slate-700 no-print">
+                        <span class="w-3 h-3 rounded-full bg-amber-500 animate-ping"></span>
+                        <span class="text-sm font-bold text-slate-300">本週狀態：<span id="weekStatusText" class="text-amber-400">未完成</span></span>
+                    </div>
+                </div>
+
+                <!-- 1. 能量儀表板 (動態輸入) -->
+                <div class="mb-8">
+                    <h4 class="text-base font-bold text-slate-300 mb-5 flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">項目 1</span> 🚗 能量儀表板 (拖動藍色控制鈕評分)
+                    </h4>
+                    
+                    <div class="space-y-6">
+                        <!-- 睡眠品質 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-sm md:text-base">
+                                <span class="font-bold flex items-center gap-2"><span class="text-xl">💤</span> 睡眠品質 (睡得飽、精神好)</span>
+                                <span class="text-blue-400 font-extrabold text-base score-label" id="score-sleep-val">5 / 5 分</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="range" min="1" max="5" value="5" class="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition" id="score-sleep" oninput="updateLiveScore('sleep')">
+                                <div class="flex gap-1 text-base text-amber-400 w-28 justify-end" id="stars-sleep"></div>
+                            </div>
+                        </div>
+
+                        <!-- 運動流汗 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-sm md:text-base">
+                                <span class="font-bold flex items-center gap-2"><span class="text-xl">🏃</span> 運動流汗 (身體舒展、大汗淋漓)</span>
+                                <span class="text-blue-400 font-extrabold text-base score-label" id="score-sport-val">5 / 5 分</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="range" min="1" max="5" value="5" class="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition" id="score-sport" oninput="updateLiveScore('sport')">
+                                <div class="flex gap-1 text-base text-amber-400 w-28 justify-end" id="stars-sport"></div>
+                            </div>
+                        </div>
+
+                        <!-- 心情溫度 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-sm md:text-base">
+                                <span class="font-bold flex items-center gap-2"><span class="text-xl">🧠</span> 心情溫度 (感到平靜、快樂、不毛躁)</span>
+                                <span class="text-blue-400 font-extrabold text-base score-label" id="score-mood-val">5 / 5 分</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="range" min="1" max="5" value="5" class="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition" id="score-mood" oninput="updateLiveScore('mood')">
+                                <div class="flex gap-1 text-base text-amber-400 w-28 justify-end" id="stars-mood"></div>
+                            </div>
+                        </div>
+
+                        <!-- 家人相處 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-sm md:text-base">
+                                <span class="font-bold flex items-center gap-2"><span class="text-xl">👨‍👩‍👧</span> 家人相處 (氣氛融洽、少有爭吵)</span>
+                                <span class="text-blue-400 font-extrabold text-base score-label" id="score-family-val">5 / 5 分</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="range" min="1" max="5" value="5" class="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition" id="score-family" oninput="updateLiveScore('family')">
+                                <div class="flex gap-1 text-base text-amber-400 w-28 justify-end" id="stars-family"></div>
+                            </div>
+                        </div>
+
+                        <!-- 做自己喜歡的事 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-sm md:text-base">
+                                <span class="font-bold flex items-center gap-2"><span class="text-xl">❤️</span> 做喜歡的事 (畫畫、閱讀、玩遊戲)</span>
+                                <span class="text-blue-400 font-extrabold text-base score-label" id="score-love-val">5 / 5 分</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <input type="range" min="1" max="5" value="5" class="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition" id="score-love" oninput="updateLiveScore('love')">
+                                <div class="flex gap-1 text-base text-amber-400 w-28 justify-end" id="stars-love"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-base font-bold text-slate-300 mb-3 flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">項目 2</span> ✨ 本週最開心的一件事 (大字寫字板)
+                    </h4>
+                    <textarea id="weeklyHighlight" rows="4" placeholder="例如：跟家人去游了泳、挑戰拼好高難度的樂高，或者是終於吃到了草莓冰淇淋！這讓我開心了一整天..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-base md:text-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition focus:ring-1 focus:ring-blue-500" oninput="saveCurrentWeekData()"></textarea>
+                </div>
+            </div>
+
+            <!-- 右側：當週 GTR 核心任務 -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <!-- 任務挑戰卡 -->
+                <div class="bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl print-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-base font-bold text-slate-300 flex items-center gap-2">
+                            <span class="bg-orange-500/20 text-orange-400 px-2.5 py-1 rounded text-xs">項目 3</span> 🏋️ GTR 核心微重訓
+                        </h4>
+                        <span id="gtrTypeBadge" class="text-sm px-3 py-1.5 rounded-full font-bold uppercase">R 任務</span>
+                    </div>
+
+                    <!-- 任務具體內容 -->
+                    <div class="bg-slate-950/60 p-5 rounded-2xl border border-slate-800 mb-6">
+                        <h5 class="font-extrabold text-white text-lg md:text-xl mb-3" id="taskName">放鬆呼吸儀式</h5>
+                        <p class="text-base text-slate-300 leading-relaxed" id="taskDesc">
+                            這週你開始放暑假了！請嘗試一次「4-7-8 呼吸法」：吸氣 4 秒、憋氣 7 秒、慢慢吐氣 8 秒。連續做 3 次，感受身體的變化。
+                        </p>
+                    </div>
+
+                    <!-- 呼吸任務特有互動組件 (僅在Week 1顯示) -->
+                    <div id="breathingInteractive" class="mb-6 p-5 bg-slate-950/80 rounded-2xl border border-slate-800 text-center no-print hidden">
+                        <p class="text-sm text-slate-400 mb-4">準備好了嗎？點擊按鈕，跟著大綠色光圈調整呼吸！</p>
+                        <div class="flex justify-center items-center h-36">
+                            <div id="breatheCircle" class="breathing-circle w-16 h-16 rounded-full bg-blue-500/20 flex items-center justify-center border-2 border-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.6)]">
+                                <span id="breatheText" class="text-xs font-bold text-white uppercase">開始</span>
+                            </div>
+                        </div>
+                        <button onclick="startBreathingGuidance()" id="breatheBtn" class="mt-5 px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-full text-sm font-extrabold transition">
+                            開啟 4-7-8 導引
+                        </button>
+                    </div>
+
+                    <!-- 情緒天氣預報專用組件 (僅在Week 5顯示) -->
+                    <div id="weatherInteractive" class="mb-6 grid grid-cols-3 gap-3 no-print hidden">
+                        <button onclick="selectMoodWeather('☀️ 大太陽')" class="weather-btn p-4 rounded-xl border border-slate-800 bg-slate-950 text-center hover:bg-slate-900 transition flex flex-col items-center gap-2">
+                            <span class="text-3xl">☀️</span>
+                            <span class="text-sm font-bold">大太陽</span>
+                        </button>
+                        <button onclick="selectMoodWeather('⛈️ 雷陣雨')" class="weather-btn p-4 rounded-xl border border-slate-800 bg-slate-950 text-center hover:bg-slate-900 transition flex flex-col items-center gap-2">
+                            <span class="text-3xl">⛈️</span>
+                            <span class="text-sm font-bold">雷陣雨</span>
+                        </button>
+                        <button onclick="selectMoodWeather('🌫️ 陰天起霧')" class="weather-btn p-4 rounded-xl border border-slate-800 bg-slate-950 text-center hover:bg-slate-900 transition flex flex-col items-center gap-2">
+                            <span class="text-3xl">🌫️</span>
+                            <span class="text-sm font-bold">陰天起霧</span>
+                        </button>
+                    </div>
+
+                    <!-- 任務反思與記錄 -->
+                    <div class="space-y-3">
+                        <label class="text-sm font-bold text-slate-300" id="taskFeedbackLabel">體驗後的心情如何？身體有什麼感覺？</label>
+                        <textarea id="taskFeedback" rows="5" placeholder="在此寫下你的真實體會與新發現..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-base md:text-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-orange-500 transition focus:ring-1 focus:ring-orange-500" oninput="saveCurrentWeekData()"></textarea>
+                    </div>
+                    
+                    <!-- 儲存/提交當週按鈕 -->
+                    <button onclick="completeCurrentWeek()" class="w-full mt-6 py-4 bg-gradient-to-r from-blue-600 to-orange-500 hover:from-blue-500 hover:to-orange-400 text-white rounded-2xl font-black text-base md:text-lg shadow-lg shadow-blue-500/20 hover:scale-[1.01] transition duration-300 no-print flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-flag-checkered text-lg"></i> 存檔，發送當週打卡！
+                    </button>
+                </div>
+
+                <!-- 結訓證書與回饋 -->
+                <div class="bg-slate-900/40 border border-slate-800 rounded-3xl p-6 shadow-xl print-card">
+                    <h4 class="text-base font-bold text-slate-300 mb-4 flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <i class="fa-solid fa-trophy text-amber-500 text-lg"></i> 🏆 終點結訓證書與回饋
+                    </h4>
+                    <div class="space-y-5">
+                        <div>
+                            <label class="text-sm font-bold text-slate-300 block mb-2">🙋‍♂️ 運動員自我評估：你最喜歡哪一週的任務？為什麼？</label>
+                            <textarea id="evalSelf" rows="3" placeholder="在此輸入自我反思與心得..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-base text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-700" oninput="saveAllData()"></textarea>
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-slate-300 block mb-2">👨‍👩‍👧 家人應援團的話：寫下孩子這個暑假的成長與鼓勵</label>
+                            <textarea id="evalParent" rows="3" placeholder="家長的話與打氣..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-base text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-700" oninput="saveAllData()"></textarea>
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-slate-400 block mb-2">👩‍🏫 健身房教練（老師）的話：(開學回饋)</label>
+                            <div class="w-full bg-slate-950/50 border border-dashed border-slate-800 rounded-2xl p-5 text-sm text-slate-500 italic text-center">
+                                開學後，請將本網頁導出的 PDF/列印本交給老師，老師將在此寫下給你的 GTR 升級大禮包！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mt-12 text-center no-print">
+            <button onclick="confirmReset()" class="text-sm text-slate-600 hover:text-red-400 transition underline">
+                <i class="fa-solid fa-trash-can"></i> 清除此瀏覽器中的所有打卡紀錄
+            </button>
+        </section>
+    </main>
+
+    <!-- 提示框 Modal -->
+    <div id="customModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 hidden no-print">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-md w-full mx-4 shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="text-center">
+                <div id="modalIconContainer" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <i id="modalIcon" class="text-3xl"></i>
+                </div>
+                <h3 id="modalTitle" class="text-2xl font-black text-white mb-3">標題</h3>
+                <p id="modalMsg" class="text-slate-300 text-base leading-relaxed mb-6">詳細內文描述</p>
+                <div class="flex gap-4 justify-center">
+                    <button id="modalCancelBtn" onclick="closeModal()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full text-sm font-bold transition hidden">取消</button>
+                    <button id="modalConfirmBtn" onclick="closeModal()" class="px-8 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full text-sm font-extrabold transition">確定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 8週數據模板定義
+        const WEEKS_DATA = {
+            1: {
+                title: "新起點的暖身",
+                subtitle: "WEEK 1：新起點的暖身",
+                taskType: "R 任務",
+                taskName: "放鬆呼吸儀式",
+                taskDesc: "這週你開始放暑假了！請嘗試一次「4-7-8 呼吸法」（吸氣 4 秒、憋氣 7 秒、慢慢吐氣 8 秒）連續做 3 次。觀察身體在完成後的放鬆感。",
+                feedbackLabel: "體驗後的心情如何？身體有什麼感覺？",
+                icon: "fa-wind",
+                typeColor: "bg-orange-500/20 text-orange-400 border border-orange-500/30"
+            },
+            2: {
+                title: "尋找生活中的火花",
+                subtitle: "WEEK 2：尋找生活中的火花",
+                taskType: "G 任務",
+                taskName: "新事物開箱",
+                taskDesc: "本週請嘗試一件「你從來沒有做過的小事」（例如：吃一種沒吃過的食物、走一條沒走過的路、聽一首新歌、幫忙做一項沒做過的家事）。",
+                feedbackLabel: "你嘗試了什麼？有什麼新發現？",
+                icon: "fa-compass",
+                typeColor: "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+            },
+            3: {
+                title: "觀察細節的眼睛",
+                subtitle: "WEEK 3：觀察細節的眼睛",
+                taskType: "T 任務",
+                taskName: "五感微觀世界",
+                taskDesc: "選一個你最常待的角落，閉上眼睛 1 分鐘，專心用「聽覺、嗅覺、觸覺」去感受周遭。你聽到了什麼、聞到或摸到了什麼？",
+                feedbackLabel: "你聽到了什麼平常沒注意到的聲音？或是聞到、摸到了什麼？",
+                icon: "fa-magnifying-glass",
+                typeColor: "bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"
+            },
+            4: {
+                title: "人際關係的魔法",
+                subtitle: "WEEK 4：人際關係的魔法",
+                taskType: "R 任務",
+                taskName: "感謝大聲說",
+                taskDesc: "這週請默默觀察家人，並在他們幫忙你或做出讓你感到溫暖的事時，誠懇地對他們說一聲「謝謝你幫我...，這讓我覺得很棒！」。",
+                feedbackLabel: "你對誰說了感謝？對方的表情或反應是什麼？",
+                icon: "fa-heart",
+                typeColor: "bg-orange-500/20 text-orange-400 border border-orange-500/30"
+            },
+            5: {
+                title: "心靈的重開機",
+                subtitle: "WEEK 5：心靈的重開機",
+                taskType: "T 任務",
+                taskName: "情緒天氣預報",
+                taskDesc: "如果這週你的「心情」是一種天氣，它會是：大太陽、午後雷陣雨、還是陰天起霧？為什麼呢？",
+                feedbackLabel: "我的心情天氣是？因為什麼原因呢？",
+                icon: "fa-cloud-sun",
+                typeColor: "bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"
+            },
+            6: {
+                title: "尋找日常的超能力",
+                subtitle: "WEEK 6：尋找日常的超能力",
+                taskType: "G 任務",
+                taskName: "專注力的魔幻時刻",
+                taskDesc: "這週你在做哪件事情的時候，感覺時間過得特別快（進入了心理學所謂的「心流」狀態）？那是一件什麼事？當時你有什麼感覺？",
+                feedbackLabel: "那是一件什麼事？當時你有什麼感覺？",
+                icon: "fa-bolt",
+                typeColor: "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+            },
+            7: {
+                title: "面對毛躁的自癒力",
+                subtitle: "WEEK 7：面對毛躁的自癒力",
+                taskType: "R 任務",
+                taskName: "我的毛躁退散指南",
+                taskDesc: "每個人都有心情不好或感到毛躁的時候。這週如果遇到不開心的事，你用了什麼方法讓自己平靜下來？（例如：畫畫、運動、抱抱玩偶、大哭一場）",
+                feedbackLabel: "對你最有效的「退散毛躁」方法是：",
+                icon: "fa-umbrella",
+                typeColor: "bg-orange-500/20 text-orange-400 border border-orange-500/30"
+            },
+            8: {
+                title: "迎接新階段的啟航",
+                subtitle: "WEEK 8：迎接新階段的啟航",
+                taskType: "T 任務",
+                taskName: "五年級的超跑升級計畫",
+                taskDesc: "暑假即將結束，你馬上就要成為五年級的學長姐了！想像一下，五年級的你，最想升級自己的哪一項「GTR 超能力」（成長/思考/韌性）？你打算怎麼做？",
+                feedbackLabel: "你想升級什麼 GTR 超能力？具體計畫是什麼？",
+                icon: "fa-gauge-high",
+                typeColor: "bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"
+            }
+        };
+
+        let activeWeek = 1;
+        let isDarkMode = true;
+        let studentPassportData = {};
+
+        // 頁面載入初始化
+        window.onload = function() {
+            loadAllData();
+            buildWeekTabs();
+            selectWeek(activeWeek);
+            updateOverallProgress();
+        };
+
+        function loadAllData() {
+            const savedData = localStorage.getItem("gtr_gym_passport");
+            if (savedData) {
+                try {
+                    const parsed = JSON.parse(savedData);
+                    studentPassportData = parsed.weeks || {};
+                    document.getElementById("studentName").value = parsed.studentName || "";
+                    document.getElementById("evalSelf").value = parsed.evalSelf || "";
+                    document.getElementById("evalParent").value = parsed.evalParent || "";
+                } catch(e) {
+                    studentPassportData = {};
+                }
+            } else {
+                studentPassportData = {};
+            }
+        }
+
+        function saveAllData() {
+            const dataToSave = {
+                studentName: document.getElementById("studentName").value,
+                evalSelf: document.getElementById("evalSelf").value,
+                evalParent: document.getElementById("evalParent").value,
+                weeks: studentPassportData
+            };
+            localStorage.setItem("gtr_gym_passport", JSON.stringify(dataToSave));
+            updateOverallProgress();
+        }
+
+        function buildWeekTabs() {
+            const container = document.getElementById("weeksContainer");
+            container.innerHTML = "";
+            const template = document.getElementById("week-tab-template");
+
+            for (let w = 1; w <= 8; w++) {
+                const clone = template.content.cloneNode(true);
+                const button = clone.querySelector(".week-tab-btn");
+                button.setAttribute("id", `tab-btn-${w}`);
+                button.setAttribute("onclick", `selectWeek(${w})`);
+
+                // 設定內容
+                clone.querySelector("#tab-week-label").innerText = `WEEK ${w}`;
+                clone.querySelector("#tab-title-label").innerText = WEEKS_DATA[w].title.substring(0,6);
+                
+                // 動態 Icon
+                const icon = clone.querySelector("#tab-icon");
+                icon.className = `fa-solid ${WEEKS_DATA[w].icon}`;
+
+                container.appendChild(clone);
+            }
+            updateTabStates();
+        }
+
+        // 更新各個 Tab 的視覺狀態 (是否選中、是否已完成)
+        function updateTabStates() {
+            for (let w = 1; w <= 8; w++) {
+                const btn = document.getElementById(`tab-btn-${w}`);
+                if (!btn) continue;
+
+                const checkIcon = btn.querySelector("#check-icon");
+                const iconBg = btn.querySelector("#tab-icon-bg");
+                const icon = btn.querySelector("#tab-icon");
+                const isCompleted = studentPassportData[w] && studentPassportData[w].completed;
+
+                // 基礎邊框色調整
+                btn.className = btn.className.replace(/border-[a-z0-9\-\/]+/g, "");
+                
+                if (w === activeWeek) {
+                    btn.classList.add("border-blue-500", "bg-blue-500/10", "shadow-[0_0_15px_rgba(59,130,246,0.2)]");
+                    iconBg.className = "w-12 h-12 rounded-full flex items-center justify-center text-lg my-1 bg-blue-500 text-white";
+                } else {
+                    btn.classList.add("border-slate-800", "bg-slate-900/40");
+                    if (isCompleted) {
+                        iconBg.className = "w-12 h-12 rounded-full flex items-center justify-center text-lg my-1 bg-emerald-500/20 text-emerald-400";
+                    } else {
+                        iconBg.className = "w-12 h-12 rounded-full flex items-center justify-center text-lg my-1 bg-slate-800 text-slate-500";
+                    }
+                }
+
+                // 勾選 icon 顯示
+                if (isCompleted) {
+                    checkIcon.classList.remove("scale-0");
+                    checkIcon.classList.add("scale-100");
+                } else {
+                    checkIcon.classList.remove("scale-100");
+                    checkIcon.classList.add("scale-0");
+                }
+            }
+        }
+
+        function selectWeek(weekNum) {
+            activeWeek = weekNum;
+            updateTabStates();
+
+            const weekConfig = WEEKS_DATA[weekNum];
+            document.getElementById("currentWeekSubtitle").innerText = `WEEK ${weekNum}`;
+            document.getElementById("currentWeekTitle").innerText = weekConfig.title;
+            
+            // 任務名與類型標籤
+            const typeBadge = document.getElementById("gtrTypeBadge");
+            typeBadge.innerText = weekConfig.taskType;
+            typeBadge.className = `text-sm px-3.5 py-1.5 rounded-full font-bold uppercase ${weekConfig.typeColor}`;
+            document.getElementById("taskName").innerText = weekConfig.taskName;
+            document.getElementById("taskDesc").innerText = weekConfig.taskDesc;
+            document.getElementById("taskFeedbackLabel").innerText = weekConfig.feedbackLabel;
+
+            // 讀取該週舊有紀錄
+            const weekRecord = studentPassportData[weekNum] || {
+                scores: { sleep: 5, sport: 5, mood: 5, family: 5, love: 5 },
+                weeklyHighlight: "",
+                taskFeedback: "",
+                completed: false
+            };
+
+            // 填回表單
+            document.getElementById("score-sleep").value = weekRecord.scores.sleep;
+            document.getElementById("score-sport").value = weekRecord.scores.sport;
+            document.getElementById("score-mood").value = weekRecord.scores.mood;
+            document.getElementById("score-family").value = weekRecord.scores.family;
+            document.getElementById("score-love").value = weekRecord.scores.love;
+            
+            document.getElementById("weeklyHighlight").value = weekRecord.weeklyHighlight || "";
+            document.getElementById("taskFeedback").value = weekRecord.taskFeedback || "";
+
+            // 更新評分星星與即時標籤
+            updateLiveScore('sleep');
+            updateLiveScore('sport');
+            updateLiveScore('mood');
+            updateLiveScore('family');
+            updateLiveScore('love');
+
+            // 顯示/隱藏特定互動組件
+            const breathePanel = document.getElementById("breathingInteractive");
+            const weatherPanel = document.getElementById("weatherInteractive");
+            
+            if (weekNum === 1) {
+                breathePanel.classList.remove("hidden");
+            } else {
+                breathePanel.classList.add("hidden");
+            }
+
+            if (weekNum === 5) {
+                weatherPanel.classList.remove("hidden");
+            } else {
+                weatherPanel.classList.add("hidden");
+            }
+
+            // 更新當週存檔狀態標籤
+            const weekStatusText = document.getElementById("weekStatusText");
+            if (weekRecord.completed) {
+                weekStatusText.innerText = "已存檔完成";
+                weekStatusText.className = "text-emerald-400";
+            } else {
+                weekStatusText.innerText = "撰寫中...";
+                weekStatusText.className = "text-amber-400";
+            }
+        }
+
+        function updateLiveScore(type) {
+            const slider = document.getElementById(`score-${type}`);
+            const val = parseInt(slider.value);
+            
+            // 更新文字分數
+            document.getElementById(`score-${type}-val`).innerText = `${val} / 5 分`;
+            
+            // 更新星星 SVG
+            const starsContainer = document.getElementById(`stars-${type}`);
+            starsContainer.innerHTML = "";
+            for (let i = 1; i <= 5; i++) {
+                if (i <= val) {
+                    starsContainer.innerHTML += `<i class="fa-solid fa-star text-amber-400 text-base"></i>`;
+                } else {
+                    starsContainer.innerHTML += `<i class="fa-regular fa-star text-slate-700 text-base"></i>`;
+                }
+            }
+            saveCurrentWeekData();
+        }
+
+        function saveCurrentWeekData() {
+            if (!studentPassportData[activeWeek]) {
+                studentPassportData[activeWeek] = { completed: false };
+            }
+
+            studentPassportData[activeWeek].scores = {
+                sleep: parseInt(document.getElementById("score-sleep").value),
+                sport: parseInt(document.getElementById("score-sport").value),
+                mood: parseInt(document.getElementById("score-mood").value),
+                family: parseInt(document.getElementById("score-family").value),
+                love: parseInt(document.getElementById("score-love").value)
+            };
+
+            studentPassportData[activeWeek].weeklyHighlight = document.getElementById("weeklyHighlight").value;
+            studentPassportData[activeWeek].taskFeedback = document.getElementById("taskFeedback").value;
+
+            saveAllData();
+        }
+
+        // 完成當週挑戰並慶祝
+        function completeCurrentWeek() {
+            saveCurrentWeekData();
+            
+            // 檢查是否漏填基本項目
+            const currentRecord = studentPassportData[activeWeek];
+            if (!currentRecord.weeklyHighlight.trim() || !currentRecord.taskFeedback.trim()) {
+                showModal(
+                    "📝 提醒", 
+                    "請先寫下你的「本週最開心的一件事」與「GTR 核心微重訓」任務發現，才能完美打卡唷！", 
+                    "fa-circle-exclamation", 
+                    "bg-amber-500/20 text-amber-400"
+                );
+                return;
+            }
+
+            studentPassportData[activeWeek].completed = true;
+            saveAllData();
+            selectWeek(activeWeek); // 重繪狀態
+            
+            // 灑花慶祝！
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            // 隨機鼓勵名言
+            const cheers = [
+                "太棒了！你的 GTR 賽車馬力十足！",
+                "今日微重訓完成！你的身心肌肉變得更結實了！",
+                "完美打卡！期待你下週繼續保持完美轉速！",
+                "五年級的大門正為你緩緩升起，繼續加油！"
+            ];
+            const randomCheer = cheers[Math.floor(Math.random() * cheers.length)];
+
+            showModal(
+                "🏁 打卡完成！", 
+                randomCheer, 
+                "fa-flag-checkered", 
+                "bg-emerald-500/20 text-emerald-400"
+            );
+        }
+
+        function updateOverallProgress() {
+            let completedCount = 0;
+            for (let w = 1; w <= 8; w++) {
+                if (studentPassportData[w] && studentPassportData[w].completed) {
+                    completedCount++;
+                }
+            }
+
+            const percentage = Math.round((completedCount / 8) * 100);
+            
+            // 更新進度條文字
+            document.getElementById("progressText").innerText = `${percentage}%`;
+            
+            // 更新 SVG 圓圈 dashoffset
+            // 圓周周長 = 2 * PI * r = 2 * 3.14159 * 66 = 414.6
+            const circle = document.getElementById("progressCircle");
+            const offset = 414.6 - (414.6 * percentage) / 100;
+            circle.style.strokeDashoffset = offset;
+
+            // 狀態徽章
+            const badge = document.getElementById("completionBadge");
+            const quote = document.getElementById("motivationalQuote");
+            if (percentage === 0) {
+                badge.innerText = "車輛待整頓";
+                badge.className = "text-xs px-2.5 py-1 rounded-full bg-slate-900 text-slate-500 border border-slate-800";
+                quote.innerText = "點擊下方關卡，開始你的第一週微重訓吧！";
+            } else if (percentage < 50) {
+                badge.innerText = "暖身起跑中";
+                badge.className = "text-xs px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20";
+                quote.innerText = "做得好！你的 GTR 賽車正以穩健的步伐往前邁進！";
+            } else if (percentage < 100) {
+                badge.innerText = "高速運轉中";
+                badge.className = "text-xs px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20";
+                quote.innerText = "太猛了！賽車馬力已過半，保持身心專注，衝向終點！";
+            } else {
+                badge.innerText = "神級運動員";
+                badge.className = "text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                quote.innerText = "🎉 恭喜完成 8 週身心大滿貫！你已具備成為五年級優秀學長姐的超強 GTR 肌肉！";
+            }
+        }
+
+        let breatheTimer = null;
+        function startBreathingGuidance() {
+            const circle = document.getElementById("breatheCircle");
+            const text = document.getElementById("breatheText");
+            const btn = document.getElementById("breatheBtn");
+            
+            if (breatheTimer) {
+                // 停止
+                clearInterval(breatheTimer);
+                breatheTimer = null;
+                circle.classList.remove("breathing-active");
+                circle.style.transform = "scale(1)";
+                text.innerText = "開始";
+                btn.innerText = "開啟 4-7-8 導引";
+                return;
+            }
+
+            btn.innerText = "停止導引";
+            circle.classList.add("breathing-active");
+            
+            let phase = 0; // 0:吸(4s), 1:憋(7s), 2:吐(8s)
+            let seconds = 0;
+            
+            const runTimer = () => {
+                seconds++;
+                if (phase === 0) {
+                    text.innerText = `吸氣 ${seconds}`;
+                    if (seconds >= 4) {
+                        phase = 1;
+                        seconds = 0;
+                    }
+                } else if (phase === 1) {
+                    text.innerText = `憋氣 ${seconds}`;
+                    if (seconds >= 7) {
+                        phase = 2;
+                        seconds = 0;
+                    }
+                } else if (phase === 2) {
+                    text.innerText = `吐氣 ${seconds}`;
+                    if (seconds >= 8) {
+                        phase = 0;
+                        seconds = 0;
+                    }
+                }
+            };
+            
+            runTimer();
+            breatheTimer = setInterval(runTimer, 1000);
+        }
+
+        // 情緒天氣專屬快速填入
+        function selectMoodWeather(weatherStr) {
+            const feedbackInput = document.getElementById("taskFeedback");
+            feedbackInput.value = `我的心情天氣是：${weatherStr}。因為：\n`;
+            feedbackInput.focus();
+            saveCurrentWeekData();
+        }
+
+        function showModal(title, msg, iconClass, bgClass, isConfirm = false, onConfirmCallback = null) {
+            const modal = document.getElementById("customModal");
+            const content = document.getElementById("modalContent");
+            
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalMsg").innerText = msg;
+            
+            const iconContainer = document.getElementById("modalIconContainer");
+            iconContainer.className = `w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 ${bgClass}`;
+            document.getElementById("modalIcon").className = `fa-solid ${iconClass}`;
+            
+            const cancelBtn = document.getElementById("modalCancelBtn");
+            if (isConfirm) {
+                cancelBtn.classList.remove("hidden");
+                document.getElementById("modalConfirmBtn").onclick = () => {
+                    if (onConfirmCallback) onConfirmCallback();
+                    closeModal();
+                };
+            } else {
+                cancelBtn.classList.add("hidden");
+                document.getElementById("modalConfirmBtn").onclick = closeModal;
+            }
+
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                content.classList.remove("scale-95", "opacity-0");
+                content.classList.add("scale-100", "opacity-100");
+            }, 50);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("customModal");
+            const content = document.getElementById("modalContent");
+            content.classList.remove("scale-100", "opacity-100");
+            content.classList.add("scale-95", "opacity-0");
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 300);
+        }
+
+        // 重置數據與警告
+        function confirmReset() {
+            showModal(
+                "🔥 警告！", 
+                "這將會清除您在這台電腦上的「所有」週數打卡進度！此操作無法恢復，確定要重置嗎？", 
+                "fa-triangle-exclamation", 
+                "bg-red-500/20 text-red-400", 
+                true, 
+                () => {
+                    localStorage.removeItem("gtr_gym_passport");
+                    location.reload();
+                }
+            );
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const icon = document.getElementById("themeIcon");
+            
+            if (isDarkMode) {
+                body.className = "bg-slate-950 text-slate-100 min-h-screen pb-12 transition-colors duration-300";
+                icon.className = "fa-solid fa-sun text-lg";
+            } else {
+                body.className = "bg-slate-50 text-slate-900 min-h-screen pb-12 transition-colors duration-300";
+                icon.className = "fa-solid fa-moon text-lg";
+            }
+        }
+    </script>
+</body>
+</html>
